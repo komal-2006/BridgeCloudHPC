@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridgeCloud HPC | Simulation Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h2>BridgeCloud</h2>
+                <span>HIGH PERFORMANCE COMPUTING</span>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+        <a class="nav-item active" href="#overview">▦ &nbsp; Overview</a>
+        <a class="nav-item" href="#simulation">⌁ &nbsp; Simulation</a>
+        <a class="nav-item" href="#workers">▤ &nbsp; Compute Workers</a>
+        <a class="nav-item" href="#performance">◫ &nbsp; Performance</a>
+
+        <div class="sidebar-bottom">
+            <div class="cloud-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Local Prototype</strong>
+                    <small>Cloud deployment pending</small>
+                </div>
+            </div>
+            <p class="sidebar-note">
+                Cloud-HPC Based Parallel Bridge Stress Simulation
+            </p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ENGINEERING / CLOUD COMPUTING</p>
+                <h1>Simulation Dashboard</h1>
+                <p class="subtitle">
+                    Monitor structural analysis and distributed computation.
+                </p>
+            </div>
+            <div class="system-pill">
+                <span class="status-dot"></span>
+                Prototype online
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <div class="welcome-copy">
+                <span class="tag">CLOUD-HPC LAB</span>
+                <h2>Bridge Structural Analysis</h2>
+                <p>
+                    Explore how different loads affect a bridge and compare
+                    sequential computation with parallel processing.
+                </p>
+                <a href="#simulation" class="primary-button">
+                    Configure simulation <span>→</span>
+                </a>
+            </div>
+
+            <div class="bridge-art">
+                <svg viewBox="0 0 420 210" role="img"
+                     aria-label="Bridge illustration"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bridgeGlow" x1="0" y1="0"
+                                        x2="1" y2="1">
+                            <stop offset="0%" stop-color="#55D6BE"/>
+                            <stop offset="100%" stop-color="#5896FF"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="315" cy="60" r="55"
+                            fill="#FFFFFF" opacity=".04"/>
+                    <path d="M25 145 H395" stroke="#64748B"
+                          stroke-width="4" stroke-linecap="round"/>
+                    <path d="M40 145 Q210 5 380 145"
+                          fill="none" stroke="url(#bridgeGlow)"
+                          stroke-width="4"/>
+                    <path d="M40 145 L40 105 M105 145 L105 76
+                             M170 145 L170 49 M235 145 L235 49
+                             M300 145 L300 76 M365 145 L365 105"
+                          stroke="#55D6BE" stroke-width="2" opacity=".8"/>
+                    <path d="M25 151 H395" stroke="#B5C8DC"
+                          stroke-width="5" stroke-linecap="round"/>
+                    <path d="M55 158 L35 190 M100 158 L80 190
+                             M145 158 L125 190 M190 158 L170 190
+                             M235 158 L215 190 M280 158 L260 190
+                             M325 158 L305 190 M370 158 L350 190"
+                          stroke="#526982" stroke-width="2"/>
+                    <path d="M15 194 H405" stroke="#526982"
+                          stroke-width="2"/>
+                    <circle cx="170" cy="49" r="5" fill="#55D6BE"/>
+                    <circle cx="235" cy="49" r="5" fill="#5896FF"/>
+                </svg>
+                <div class="art-label">
+                    STRUCTURAL MODEL <span>01</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Bridge span</span>
+                    <span class="metric-icon">↔</span>
+                </div>
+                <h3 id="span-metric">100 <small>m</small></h3>
+                <p>Current model parameter</p>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Applied load</span>
+                    <span class="metric-icon">↓</span>
+                </div>
+                <h3 id="load-metric">500 <small>kN</small></h3>
+                <p>Total applied load</p>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Compute workers</span>
+                    <span class="metric-icon">▤</span>
+                </div>
+                <h3 id="worker-metric">2 <small>workers</small></h3>
+                <p>Selected worker configuration</p>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>Simulation status</span>
+                    <span class="metric-icon">◷</span>
+                </div>
+                <h3 class="status-text" id="simulation-status">Ready</h3>
+                <p id="simulation-status-detail">Waiting for input</p>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel simulation-panel" id="simulation">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Simulation Configuration</h2>
+                        <p>Configure the bridge model and benchmark workload.</p>
+                    </div>
+                    <span class="panel-number">01</span>
+                </div>
+
+                <form id="simulation-form">
+                    <div class="form-grid">
+                        <label>
+                            Bridge span (m)
+                            <input type="number" id="span" value="100"
+                                   min="10" max="500" required>
+                        </label>
+
+                        <label>
+                            Applied load (kN)
+                            <input type="number" id="load" value="500"
+                                   min="10" max="100000" required>
+                        </label>
+
+                        <label>
+                            Number of workers
+                            <select id="worker-count">
+                                <option value="2" selected>2 workers</option>
+                                <option value="4">4 workers</option>
+                                <option value="8">8 workers</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Execution mode
+                            <select id="execution-mode">
+                                <option value="sequential">Sequential</option>
+                                <option value="parallel" selected>Parallel</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Number of tasks
+                            <select id="task-count">
+                                <option value="4">4 tasks</option>
+                                <option value="8" selected>8 tasks</option>
+                                <option value="16">16 tasks</option>
+                                <option value="32">32 tasks</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Iterations per task
+                            <select id="iterations">
+                                <option value="100000">100,000</option>
+                                <option value="500000">500,000</option>
+                                <option value="1000000" selected>1,000,000</option>
+                                <option value="2000000">2,000,000</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Benchmark repetitions
+                            <select id="repetitions">
+                                <option value="1">1 run</option>
+                                <option value="3" selected>3 runs</option>
+                                <option value="5">5 runs</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="primary-button run-button"
+                            id="run-button">
+                        Run simulation <span>→</span>
+                    </button>
+
+                    <p id="simulation-message" class="form-message"
+                       role="status" aria-live="polite">
+                        Ready to run the simulation.
+                    </p>
+                </form>
+            </article>
+
+            <article class="panel" id="workers">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Compute Architecture</h2>
+                        <p>Illustration of local workload distribution.</p>
+                    </div>
+                    <span class="panel-number">02</span>
+                </div>
+
+                <div class="architecture">
+                    <div class="architecture-node coordinator">
+                        <span class="node-symbol">⌘</span>
+                        <div>
+                            <strong>Coordinator</strong>
+                            <small>Task distribution</small>
+                        </div>
+                    </div>
+
+                    <div class="connector"></div>
+                    <div class="workers-grid" id="workers-grid"></div>
+
+                    <div class="architecture-footer">
+                        <span class="status-dot"></span>
+                        Local processing · Cloud VMs not connected
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel performance-panel" id="performance">
+            <div class="panel-heading">
+                <div>
+                    <h2>Simulation Results</h2>
+                    <p>Structural estimates and execution benchmarks.</p>
+                </div>
+                <span class="tag muted-tag" id="result-status">
+                    Awaiting simulation
+                </span>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span>Maximum bending stress</span>
+                    <h3><span id="stress-result">—</span> <small>MPa</small></h3>
+                    <p>Estimated beam stress</p>
+                </div>
+
+                <div class="result-card">
+                    <span>Maximum deflection</span>
+                    <h3><span id="deflection-result">—</span> <small>mm</small></h3>
+                    <p>Estimated beam displacement</p>
+                </div>
+
+                <div class="result-card">
+                    <span>Sequential execution</span>
+                    <h3><span id="sequential-result">—</span> <small>s</small></h3>
+                    <p>Single-process benchmark</p>
+                </div>
+
+                <div class="result-card">
+                    <span>Parallel execution</span>
+                    <h3><span id="parallel-result">—</span> <small>s</small></h3>
+                    <p>Local multiprocessing benchmark</p>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <h3>Execution Time Comparison</h3>
+                <p class="chart-description">
+                    Bars are scaled relative to the slower execution.
+                </p>
+
+                <div class="bar-row">
+                    <span>Sequential</span>
+                    <div class="bar-track">
+                        <div class="bar sequential-bar"
+                             id="sequential-bar"></div>
+                    </div>
+                    <strong id="sequential-chart-value">—</strong>
+                </div>
+
+                <div class="bar-row">
+                    <span>Parallel</span>
+                    <div class="bar-track">
+                        <div class="bar parallel-bar"
+                             id="parallel-bar"></div>
+                    </div>
+                    <strong id="parallel-chart-value">—</strong>
+                </div>
+
+                <div class="speedup-box">
+                    <div>
+                        <span>Measured speedup</span>
+                        <p>Sequential time ÷ parallel time</p>
+                    </div>
+                    <h3><span id="speedup-result">—</span><small>×</small></h3>
+                </div>
+
+                <div class="speedup-box">
+                    <div>
+                        <span>Parallel efficiency</span>
+                        <p>Speedup ÷ worker count × 100</p>
+                    </div>
+                    <h3><span id="efficiency-result">—</span><small>%</small></h3>
+                </div>
+
+                <div class="benchmark-details">
+                    <h3>Benchmark Configuration</h3>
+                    <p>Tasks: <strong id="tasks-result">—</strong></p>
+                    <p>Iterations per task:
+                        <strong id="iterations-result">—</strong>
+                    </p>
+                    <p>Repetitions:
+                        <strong id="repetitions-result">—</strong>
+                    </p>
+                    <p>Execution environment:
+                        <strong id="environment-result">—</strong>
+                    </p>
+                    <p>Results match:
+                        <strong id="match-result">—</strong>
+                    </p>
+                </div>
+            </div>
+
+            <p class="result-note">
+                Educational beam-model estimates only. Benchmark results
+                currently measure local CPU processing, not cloud VMs.
+                Actual performance varies with workload and system conditions.
+            </p>
+        </section>
+
+        <footer>
+            <span>BridgeCloud HPC · Academic prototype</span>
+            <span>Structural simulation &amp; parallel computing</span>
+        </footer>
+    </main>
+
+    <script>
+        const form = document.getElementById("simulation-form");
+        const message = document.getElementById("simulation-message");
+        const button = document.getElementById("run-button");
+        const workerSelect = document.getElementById("worker-count");
+        const workersGrid = document.getElementById("workers-grid");
+
+        function renderWorkers(count) {
+            workersGrid.replaceChildren();
+
+            for (let i = 1; i <= count; i++) {
+                const worker = document.createElement("div");
+                worker.className = "worker";
+
+                const dot = document.createElement("span");
+                dot.className = "worker-dot";
+
+                const title = document.createElement("strong");
+                title.textContent =
+                    `Worker ${String(i).padStart(2, "0")}`;
+
+                const description = document.createElement("small");
+                description.textContent = `Task partition ${i}`;
+
+                worker.append(dot, title, description);
+                workersGrid.appendChild(worker);
+            }
+
+            document.getElementById("worker-metric").innerHTML =
+                `${count} <small>workers</small>`;
+        }
+
+        renderWorkers(Number(workerSelect.value));
+
+        workerSelect.addEventListener("change", function () {
+            renderWorkers(Number(workerSelect.value));
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const span = Number(document.getElementById("span").value);
+            const load = Number(document.getElementById("load").value);
+            const workers = Number(workerSelect.value);
+            const mode = document.getElementById("execution-mode").value;
+            const taskCount =
+                Number(document.getElementById("task-count").value);
+            const iterations =
+                Number(document.getElementById("iterations").value);
+            const repetitions =
+                Number(document.getElementById("repetitions").value);
+
+            message.textContent = "Running benchmark. Please wait...";
+            button.disabled = true;
+            button.textContent = "Running...";
+
+            document.getElementById("simulation-status").textContent =
+                "Running";
+            document.getElementById("simulation-status-detail").textContent =
+                "Processing benchmark";
+
+            try {
+                const response = await fetch("/api/simulate", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        span: span,
+                        load: load,
+                        workers: workers,
+                        mode: mode,
+                        task_count: taskCount,
+                        iterations: iterations,
+                        repetitions: repetitions
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "The simulation request failed."
+                    );
+                }
+
+                const bridge = data.bridge;
+                const benchmark = data.benchmark;
+
+                document.getElementById("span-metric").innerHTML =
+                    `${bridge.span_m} <small>m</small>`;
+                document.getElementById("load-metric").innerHTML =
+                    `${bridge.load_kN} <small>kN</small>`;
+
+                renderWorkers(workers);
+
+                document.getElementById("stress-result").textContent =
+                    Number(bridge.max_stress_MPa).toFixed(3);
+                document.getElementById("deflection-result").textContent =
+                    Number(bridge.max_deflection_mm).toFixed(3);
+
+                document.getElementById("sequential-result").textContent =
+                    Number(benchmark.sequential_time_s).toFixed(4);
+                document.getElementById("parallel-result").textContent =
+                    Number(benchmark.parallel_time_s).toFixed(4);
+
+                document.getElementById("sequential-chart-value").textContent =
+                    `${Number(benchmark.sequential_time_s).toFixed(4)} s`;
+                document.getElementById("parallel-chart-value").textContent =
+                    `${Number(benchmark.parallel_time_s).toFixed(4)} s`;
+
+                const sequentialTime =
+                    Number(benchmark.sequential_time_s);
+                const parallelTime =
+                    Number(benchmark.parallel_time_s);
+                const maxTime = Math.max(
+                    sequentialTime, parallelTime, 0.0001
+                );
+
+                document.getElementById("sequential-bar").style.width =
+                    `${sequentialTime / maxTime * 100}%`;
+                document.getElementById("parallel-bar").style.width =
+                    `${parallelTime / maxTime * 100}%`;
+
+                document.getElementById("speedup-result").textContent =
+                    Number(benchmark.speedup).toFixed(3);
+
+                document.getElementById("efficiency-result").textContent =
+                    Number(benchmark.parallel_efficiency_percent).toFixed(2);
+
+                document.getElementById("tasks-result").textContent =
+                    benchmark.task_count;
+                document.getElementById("iterations-result").textContent =
+                    Number(benchmark.iterations_per_task).toLocaleString();
+                document.getElementById("repetitions-result").textContent =
+                    benchmark.repetitions;
+                document.getElementById("environment-result").textContent =
+                    benchmark.execution_environment;
+                document.getElementById("match-result").textContent =
+                    benchmark.results_match ? "Yes" : "No";
+
+                document.getElementById("result-status").textContent =
+                    benchmark.results_match
+                        ? "Simulation complete · Results match"
+                        : "Warning · Results differ";
+
+                document.getElementById("simulation-status").textContent =
+                    "Complete";
+                document.getElementById("simulation-status-detail").textContent =
+                    "Results received";
+
+                message.textContent =
+                    `Completed in ${Number(
+                        data.selected_execution_time_s
+                    ).toFixed(4)} seconds using ${mode} mode.`;
+
+            } catch (error) {
+                message.textContent = "Error: " + error.message;
+
+                document.getElementById("simulation-status").textContent =
+                    "Error";
+                document.getElementById("simulation-status-detail").textContent =
+                    "Request unsuccessful";
+                document.getElementById("result-status").textContent =
+                    "Simulation failed";
+
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Run simulation <span>→</span>';
+            }
+        });
+    </script>
+</body>
+</html>
